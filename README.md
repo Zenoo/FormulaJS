@@ -2,9 +2,7 @@
 
 [![last commit](https://img.shields.io/github/last-commit/Zenoo/FormulaJS.svg)](LICENSE)
 [![MIT License](https://img.shields.io/github/license/Zenoo/FormulaJS.svg)](https://github.com/Zenoo/FormulaJS/commits/master)
-![Size](https://img.shields.io/github/size/Zenoo/FormulaJS/formula.min.js.svg)
 [![NPM Package](https://img.shields.io/npm/v/@zenoo/formula-js.svg)](https://www.npmjs.com/package/@zenoo/formula-js)
-![Maintenance](https://img.shields.io/maintenance/yes/2025.svg)
 
 Generate formulas on the fly
 
@@ -14,11 +12,22 @@ Generate formulas on the fly
 
 - **Installation**
 
-Simply import `formula.min.js` & `formula.min.css` into your HTML by downloading it or using a CDN.
+Load the published browser assets in your HTML.
 
 ```
-<link rel="stylesheet" href="https://unpkg.com/@zenoo/formula-js@0.6.2/formula.min.css">
-<script src="https://unpkg.com/@zenoo/formula-js@0.6.2/formula.min.js"></script>
+<link rel="stylesheet" href="https://zenoo.github.io/FormulaJS/formula.min.css">
+<script src="https://zenoo.github.io/FormulaJS/formula.min.js"></script>
+```
+
+For a bundled application, install `@zenoo/formula-js` with pnpm. The package includes TypeScript declarations.
+
+```sh
+pnpm add @zenoo/formula-js
+```
+
+```ts
+import Formula from '@zenoo/formula-js';
+import '@zenoo/formula-js/formula.min.css';
 ```
 
 - **Demo**
@@ -51,7 +60,7 @@ The available options and their default values are:
     field: 'Custom Field'
   },
   customFields: undefined,    // Custom Fields to display, see below
-  onFieldExpand: function(field){ ... } // Callback REQUIRED if you use the 'children: true' Field property. Expects a Field-like object to be returned
+  onFieldExpand: function(field, customData){ ... }, // Callback REQUIRED if you use the 'children: true' Field property. Expects a Field-like object to be returned
   onUpdate: function(value){ ... } // Callback triggered whenever the Formula gets updated. It's first parameter is the String representation of the Formula
 }
 ```
@@ -124,12 +133,12 @@ onFieldExpand: (field) => {
   const path = field.getAttribute("data-field"),
     children = grabChildren(path);
 
-  return Promise.resolve(
-    children.map((child) => ({
+  return Promise.resolve(Object.fromEntries(
+    children.map((child) => [child.key, {
       name: prettyName(child),
       children: hasChildren(child),
-    }))
-  );
+    }])
+  ));
 };
 ```
 
@@ -143,6 +152,18 @@ The full documentation is available on [https://zenoo.github.io/FormulaJS/](http
 - **`.addField(fieldPath)`**
 - **`.clear()`**
 - **`.destroy()`**
+
+## Development
+
+Use Node.js 24 and the pnpm version pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+```
+
+Release Please opens release PRs from `master`. The release workflow builds the tagged source, publishes to npm using trusted publishing, and deploys the browser files and TypeDoc reference to GitHub Pages.
+
+Set the GitHub Pages publishing source to **GitHub Actions**. The npm trusted publisher for `Zenoo/FormulaJS` uses the workflow filename `release-please.yml`. Release Please also needs GitHub Actions permission to create pull requests.
 
 ## Authors
 

@@ -1,2 +1,9 @@
 node_modules
 example.html
+/.build/
+/dist/
+/formula.js
+/formula.min.js
+/formula.min.css
+/formula.min.css.map
+/*.tgz

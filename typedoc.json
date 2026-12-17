@@ -1,0 +1,16 @@
+{
+  "entryPoints": [
+    "src/formula.ts"
+  ],
+  "basePath": ".",
+  "out": ".build/site/api",
+  "name": "FormulaJS",
+  "excludePrivate": true,
+  "githubPages": false,
+  "disableGit": true,
+  "sourceLinkTemplate": "https://github.com/Zenoo/FormulaJS/blob/master/src/{path}#L{line}",
+  "treatWarningsAsErrors": true,
+  "sluggerConfiguration": {
+    "lowercase": false
+  }
+}

@@ -1,75 +1,51 @@
 {
-	"name": "@zenoo/formula-js",
-	"version": "0.6.7",
-	"description": "Generate formulas on the fly",
-	"main": "formula.js",
-	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
-		"build": "babel formula.js -o formula.min.js && jsdoc . -R README.md -c docs/jsdoc-conf.json && git add -A . && git commit -m \"chore: Docs generation\"",
-		"release": "npm run build && standard-version"
-	},
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/Zenoo/FormulaJS.git"
-	},
-	"keywords": [
-		"formula",
-		"generator",
-		"custom",
-		"math"
-	],
-	"author": "Zenoo",
-	"license": "MIT",
-	"bugs": {
-		"url": "https://github.com/Zenoo/FormulaJS/issues"
-	},
-	"homepage": "https://github.com/Zenoo/FormulaJS#readme",
-	"devDependencies": {
-		"@babel/cli": "^7.27.2",
-		"@babel/core": "^7.27.4",
-		"@babel/preset-env": "^7.27.2",
-		"babel-preset-minify": "^0.5.2",
-		"jsdoc": "^4.0.4",
-		"standard-version": "^9.5.0"
-	},
-	"standard-version": {
-		"types": [
-			{
-				"type": "feat",
-				"section": "Features"
-			},
-			{
-				"type": "fix",
-				"section": "Bug Fixes"
-			},
-			{
-				"type": "chore",
-				"hidden": true
-			},
-			{
-				"type": "docs",
-				"section": "Documentation"
-			},
-			{
-				"type": "style",
-				"section": "Visual updates"
-			},
-			{
-				"type": "refactor",
-				"section": "Refactoring"
-			},
-			{
-				"type": "perf",
-				"section": "Performance"
-			},
-			{
-				"type": "progress",
-				"section": "Progress"
-			},
-			{
-				"type": "test",
-				"section": "Tests"
-			}
-		]
-	}
+  "name": "@zenoo/formula-js",
+  "version": "0.6.7",
+  "description": "Generate formulas on the fly",
+  "main": "formula.js",
+  "scripts": {
+    "build": "tsc && rollup .build/index.js --format umd --name Formula --file formula.js && terser formula.js --compress --mangle --output formula.min.js && lessc --compress --source-map --source-map-include-source formula.less formula.min.css && dts-bundle-generator --umd-module-name Formula --out-file dist/formula.d.ts src/umd.d.ts",
+    "docs": "typedoc",
+    "prepack": "npm run build",
+    "deploy": "npm publish"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zenoo/FormulaJS.git"
+  },
+  "keywords": [
+    "formula",
+    "generator",
+    "custom",
+    "math"
+  ],
+  "author": "Zenoo",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Zenoo/FormulaJS/issues"
+  },
+  "homepage": "https://github.com/Zenoo/FormulaJS#readme",
+  "devDependencies": {
+    "dts-bundle-generator": "^10.0.0",
+    "less": "^4.9.1",
+    "rollup": "^4.70.0",
+    "terser": "^5.51.4",
+    "typedoc": "^0.28.20",
+    "typescript": "~5.9.3"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "types": "dist/formula.d.ts",
+  "files": [
+    "formula.js",
+    "formula.min.js",
+    "formula.min.css",
+    "formula.min.css.map",
+    "formula.less",
+    "dist/formula.d.ts",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
