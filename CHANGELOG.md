@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.6.8](https://github.com/Zenoo/FormulaJS/compare/v0.6.7...v0.6.8) (2026-12-17)
+
+
+### Bug Fixes
+
+* CodeQL config ([6b334df](https://github.com/Zenoo/FormulaJS/commit/6b334df558ccac64d64984241e3f654cfa826812))
+* codeQL workflow config ([1918bb4](https://github.com/Zenoo/FormulaJS/commit/1918bb43cae62b595b191cb000e29e3bc6a8143f))
+* Migrate to pnpm + TS + fix vuln deps ([a7d0118](https://github.com/Zenoo/FormulaJS/commit/a7d0118a356445933076ecff3a6799e45f6c82fe))
+* Update prettify plugin ([891de11](https://github.com/Zenoo/FormulaJS/commit/891de11c76ca1cf104d5c8ef0efd53626065aa39))
+
 ### [0.6.7](https://github.com/Zenoo/FormulaJS/compare/v0.6.6...v0.6.7) (2025-06-19)
 
 
